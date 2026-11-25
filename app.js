@@ -15,6 +15,21 @@ function sameToken(a, b) {
   return x.length > 0 && x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+function toMinutes(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+// Whether minute-of-day `now` is inside [from, to); the window may cross midnight
+function inWindow(now, from, to) {
+  const a = toMinutes(from);
+  const b = toMinutes(to);
+  if (a === b) return false;
+  return a < b ? now >= a && now < b : now >= a || now < b;
+}
+
 // "Sebastian" matches "Sebastian Kristo" and vice versa, case-insensitive
 function samePerson(a, b) {
   const x = String(a || '').trim().toLowerCase();
@@ -95,8 +110,30 @@ class YaleBleApp extends Homey.App {
     if (!this.findLock(deviceId)) throw new Error(this.homey.__('settings.err_lock'));
   }
 
+  // Quiet hours: both empty (off) or both valid HH:MM
+  parseQuietHours({ offFrom, offTo }) {
+    const from = String(offFrom || '').trim();
+    const to = String(offTo || '').trim();
+    if (!from && !to) return { offFrom: '', offTo: '' };
+    if (!TIME_RE.test(from) || !TIME_RE.test(to) || from === to) {
+      throw new Error(this.homey.__('settings.err_time'));
+    }
+    return { offFrom: from, offTo: to };
+  }
+
+  // Minutes since midnight in Homey's own time zone
+  nowMinutes() {
+    const tz = this.homey.clock.getTimezone();
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date());
+    const get = (t) => Number(parts.find((p) => p.type === t).value);
+    return get('hour') * 60 + get('minute');
+  }
+
   async createRule(input) {
     this.validateRule(input);
+    const quiet = this.parseQuietHours(input);
     const rules = this.getRules();
     rules.push({
       id: crypto.randomBytes(6).toString('hex'),
@@ -105,6 +142,7 @@ class YaleBleApp extends Homey.App {
       method: input.method,
       deviceId: input.deviceId,
       enabled: true,
+      ...quiet,
     });
     this.saveRules(rules);
     return this.listRules();
@@ -115,6 +153,7 @@ class YaleBleApp extends Homey.App {
     const rule = rules.find((r) => r.id === id);
     if (!rule) throw new Error('Not found');
     if (typeof patch.enabled === 'boolean') rule.enabled = patch.enabled;
+    if ('offFrom' in patch || 'offTo' in patch) Object.assign(rule, this.parseQuietHours(patch));
     this.saveRules(rules);
     return this.listRules();
   }
@@ -127,6 +166,9 @@ class YaleBleApp extends Homey.App {
   // Decide whether a rule's webhook may unlock; returns the reason if not
   ruleBlocker(rule, payloadEvent) {
     if (!rule.enabled) return 'disabled';
+    if (rule.offFrom && rule.offTo && inWindow(this.nowMinutes(), rule.offFrom, rule.offTo)) {
+      return `quiet hours ${rule.offFrom}-${rule.offTo}`;
+    }
     if (payloadEvent.result && payloadEvent.result.toUpperCase() !== 'ACCESS') return `result ${payloadEvent.result}`;
     // UniFi named someone else: never unlock for the wrong person
     if (payloadEvent.person && !samePerson(payloadEvent.person, rule.person)) return `person "${payloadEvent.person}"`;
@@ -181,3 +223,4 @@ class YaleBleApp extends Homey.App {
 }
 
 module.exports = YaleBleApp;
+module.exports.inWindow = inWindow;

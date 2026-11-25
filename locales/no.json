@@ -82,7 +82,14 @@
       "failed": "feilet",
       "flow": "sendt til Flow",
       "repeat": "gjentatt",
-      "disabled": "regelen er av"
-    }
+      "disabled": "regelen er av",
+      "quiet hours": "regelen har pause"
+    },
+    "quiet_label": "Av i tidsrom (valgfritt)",
+    "quiet_from": "fra",
+    "quiet_to": "til",
+    "quiet_short": "Av",
+    "quiet_hint": "F.eks. 23:00 til 07:00: regelen låser ikke opp om natten. La stå tomt for alltid aktiv. Bruker Homeys tidssone.",
+    "err_time": "Fyll inn både fra og til (tt:mm), eller la begge stå tomme."
   }
 }

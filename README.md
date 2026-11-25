@@ -86,7 +86,8 @@ Alt settes opp i appens innstillinger – ingen Flow trengs.
 
 Appen låser opp og viser **Låst opp av** og **Opplåsingsmetode** på låsen. Den låser *ikke* opp hvis UniFi
 oppgir en annen person enn regelen, et avvist forsøk, eller samme regel innen 10 sekunder. En regel kan slås
-av eller slettes; da slutter adressen å virke med en gang. Hver adresse virker som en nøkkel til døren for alle
+av eller slettes; da slutter adressen å virke med en gang.
+Hver regel kan også ha et tidsrom der den er av, f.eks. ansikt av fra 23:00 til 07:00 (Homeys tidssone). Hver adresse virker som en nøkkel til døren for alle
 på nettverket som kjenner den.
 
 For egne Flows finnes også en generell adresse (under «Avansert») som utløser «UniFi-hendelse mottatt».

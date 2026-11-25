@@ -82,7 +82,14 @@
       "failed": "failed",
       "flow": "sent to Flow",
       "repeat": "repeat",
-      "disabled": "rule is off"
-    }
+      "disabled": "rule is off",
+      "quiet hours": "rule paused"
+    },
+    "quiet_label": "Off during (optional)",
+    "quiet_from": "from",
+    "quiet_to": "to",
+    "quiet_short": "Off",
+    "quiet_hint": "E.g. 23:00 to 07:00: the rule won't unlock at night. Leave empty for always active. Uses Homey's time zone.",
+    "err_time": "Fill in both from and to (hh:mm), or leave both empty."
   }
 }
