@@ -65,6 +65,40 @@ class UnifiAccessApp extends Homey.App {
     return { day, minutes: Number(get('hour')) * 60 + Number(get('minute')) };
   }
 
+  // "27.11.2026 10:20" in Homey's time zone
+  formatTime(date = new Date()) {
+    return new Intl.DateTimeFormat('nb-NO', {
+      timeZone: this.homey.clock.getTimezone(),
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    }).format(date).replace(',', '');
+  }
+
+  // "ignored (away)" -> "ignorert (personen er borte)"
+  outcomeLabel(outcome) {
+    const tr = (k) => {
+      const v = this.homey.__(`settings.outcome.${k}`);
+      return v && !v.startsWith('settings.') ? v : null;
+    };
+    const m = String(outcome || '').match(/^(\w+)(?::\s*|\s*\()?(.*?)\)?$/);
+    if (!m) return outcome || '';
+    const word = tr(m[1]) || m[1];
+    let detail = m[2];
+    if (detail.startsWith('quiet hours ')) detail = `${tr('quiet hours')} ${detail.slice(12)}`;
+    else if (detail) detail = tr(detail) || detail;
+    return detail ? `${word} (${detail})` : word;
+  }
+
+  // Show on every log device (normally one)
+  async report(fn) {
+    let devices = [];
+    try {
+      devices = this.homey.drivers.getDriver('log').getDevices();
+    } catch (err) {
+      return;
+    }
+    await Promise.all(devices.map((d) => fn(d).catch(this.error)));
+  }
+
   // --- Devices and presence sources offered in the settings
 
   async getOptions() {
@@ -264,6 +298,12 @@ class UnifiAccessApp extends Homey.App {
       failed.forEach((m) => this.error('Unlock failed', m));
       this.storeOutcome(failed.length ? `failed: ${failed.join('; ')}` : 'unlocked');
       if (opened.length) {
+        await this.report((d) => d.showUnlock({
+          person: rule.person,
+          method: this.homey.__(`method.${rule.method}`),
+          doors: opened.join(', '),
+          time: this.formatTime(),
+        }));
         await this.unlockTrigger.trigger({
           person: rule.person,
           method: this.homey.__(`method.${rule.method}`),
@@ -297,6 +337,12 @@ class UnifiAccessApp extends Homey.App {
     const outcome = rule ? await this.runRule(rule, payloadEvent) : 'flow';
     this.log(`UniFi event: alarm="${event.alarm}" person="${event.person}" type=${event.type} -> ${outcome}`);
     this.homey.settings.set('webhook_last_event', { ...event, outcome, at: new Date().toISOString() });
+    await this.report((d) => d.showEvent({
+      person: event.person,
+      method: this.homey.__(`method.${event.type}`) || event.type,
+      outcome: this.outcomeLabel(outcome),
+      time: this.formatTime(),
+    }));
     await this.eventTrigger.trigger({ ...event, outcome }).catch(this.error);
     return { ok: true, outcome };
   }

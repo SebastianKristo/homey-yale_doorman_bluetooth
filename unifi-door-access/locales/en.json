@@ -76,5 +76,8 @@
       "away": "person is away",
       "quiet hours": "rule paused"
     }
+  },
+  "log": {
+    "device_name": "UniFi Door Access – log"
   }
 }

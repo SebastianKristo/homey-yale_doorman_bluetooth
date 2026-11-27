@@ -19,6 +19,12 @@ Alarm Manager** og fingeravtrykk/NFC fra **UniFi Access** – uten Flow.
    - **Bare når personen er hjemme**: Homey-brukerens tilstedeværelse, eller en bryter per person
 3. Kopier regelens adresse inn i UniFi Protect → Alarm Manager → Action **Webhook** (POST).
 
+## Tilgangslogg (også for Home Assistant)
+Legg til enheten **Tilgangslogg**: Homey → + → Ny enhet → UniFi dørtilgang → Tilgangslogg. Den viser
+**Låst opp av**, **Metode**, **Dør**, **Tidspunkt**, **Siste opplåsing** (alt i ett) og **Siste hendelse**
+(også ignorerte forsøk, med årsak). Feltene er tekst, så integrasjoner som speiler Homey-enheter til Home
+Assistant ser dem som sensorer, og Home Assistant lagrer historikken.
+
 ## Sikkerhet
 - Hver regel har sin egen hemmelige nøkkel i adressen. Slett regelen for å trekke den tilbake.
 - Låser ikke opp hvis UniFi oppgir en annen person enn regelen, et avvist forsøk (`BLOCKED`), utenfor valgte

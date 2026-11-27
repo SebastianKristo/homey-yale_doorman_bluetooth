@@ -1,6 +1,6 @@
 {
   "id": "no.kristo.unifiaccess",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "platforms": [
@@ -204,5 +204,112 @@
         ]
       }
     ]
-  }
+  },
+  "capabilities": {
+    "unlocked_by": {
+      "type": "string",
+      "title": {
+        "en": "Unlocked by",
+        "no": "Låst opp av"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "unlock_method": {
+      "type": "string",
+      "title": {
+        "en": "Method",
+        "no": "Metode"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "unlock_door": {
+      "type": "string",
+      "title": {
+        "en": "Door",
+        "no": "Dør"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "unlock_time": {
+      "type": "string",
+      "title": {
+        "en": "Time",
+        "no": "Tidspunkt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "last_unlock": {
+      "type": "string",
+      "title": {
+        "en": "Last unlock",
+        "no": "Siste opplåsing"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    },
+    "last_event": {
+      "type": "string",
+      "title": {
+        "en": "Last event",
+        "no": "Siste hendelse"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "log",
+      "name": {
+        "en": "Access log",
+        "no": "Tilgangslogg"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "capabilities": [
+        "last_unlock",
+        "unlocked_by",
+        "unlock_method",
+        "unlock_door",
+        "unlock_time",
+        "last_event"
+      ],
+      "images": {
+        "small": "/drivers/log/assets/images/small.png",
+        "large": "/drivers/log/assets/images/large.png",
+        "xlarge": "/drivers/log/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ]
 }
