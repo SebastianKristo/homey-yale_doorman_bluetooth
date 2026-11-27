@@ -1,0 +1,11 @@
+{
+  "name": "no.kristo.unifiaccess",
+  "version": "1.0.0",
+  "description": "Unlock any Homey lock from UniFi Protect / Access webhooks",
+  "main": "app.js",
+  "license": "MIT",
+  "engines": { "node": ">=16" },
+  "dependencies": {
+    "homey-api": "3.21.3"
+  }
+}

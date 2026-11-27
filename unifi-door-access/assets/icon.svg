@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- door -->
+  <path d="M96 472V72a24 24 0 0 1 24-24h176a24 24 0 0 1 24 24v400" fill="none" stroke="#000" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M56 472h304" stroke="#000" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="272" cy="268" r="18" fill="#000"/>
+  <!-- face scan brackets -->
+  <g fill="none" stroke="#000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 168v-40h40M456 128h40v40M496 264v40h-40M400 304h-40v-40"/>
+    <circle cx="428" cy="200" r="22"/>
+    <path d="M392 268a40 30 0 0 1 72 0"/>
+  </g>
+</svg>

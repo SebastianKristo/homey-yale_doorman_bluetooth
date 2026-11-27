@@ -1,0 +1,361 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { padding: 0 4px 24px; }
+    .url { display: block; width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none;
+      -webkit-user-select: text; user-select: text; padding: 10px; border-radius: 8px; background: #1e2430; color: #e8eaed;
+      font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; word-break: break-all; margin: 8px 0; }
+    .rule { border: 1px solid rgba(127,127,127,.3); border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .rule.off { opacity: .55; }
+    .rule-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .rule-title { font-weight: 600; line-height: 1.3; }
+    .rule-sub { font-size: 13px; opacity: .75; line-height: 1.4; }
+    .row { display: flex; gap: 8px; }
+    .row button { flex: 1; }
+    .empty { opacity: .7; font-style: italic; }
+    .switch { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .chip { border: 1px solid rgba(127,127,127,.45); border-radius: 14px; padding: 4px 10px; font-size: 13px; background: transparent; color: inherit; }
+    .chip.on { background: #00a2ff; border-color: #00a2ff; color: #fff; }
+    .quiet { display: flex; align-items: center; gap: 6px; margin: 8px 0; font-size: 13px; flex-wrap: wrap; }
+    .quiet input { width: 92px; padding: 6px; }
+    .checks label { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+    .group { font-size: 12px; font-weight: 600; opacity: .7; margin: 8px 0 2px; }
+    .hint { font-size: 12px; opacity: .7; margin: 4px 0 0; line-height: 1.4; }
+    ol { padding-left: 18px; } li { margin: 6px 0; line-height: 1.4; }
+    .warn { padding: 10px 12px; border-radius: 8px; background: #fff4d6; color: #5c4400; line-height: 1.4; }
+    .last { font-size: 13px; line-height: 1.5; }
+    details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+    select.small { padding: 6px; font-size: 13px; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h1 class="homey-title" data-t="settings.title"></h1>
+  <p class="homey-subtitle" data-t="settings.intro"></p>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-t="settings.rules_title"></legend>
+    <div id="rules"></div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-t="settings.add_title"></legend>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="person" data-t="settings.person"></label>
+      <input class="homey-form-input" id="person" type="text" placeholder="Sebastian" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="method" data-t="settings.method"></label>
+      <select class="homey-form-select" id="method">
+        <option value="face" data-t="method.face"></option>
+        <option value="fingerprint" data-t="method.fingerprint"></option>
+        <option value="nfc" data-t="method.nfc"></option>
+        <option value="pin" data-t="method.pin"></option>
+        <option value="other" data-t="method.other"></option>
+      </select>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" data-t="settings.doors"></label>
+      <div class="checks" id="doors"></div>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" data-t="settings.days"></label>
+      <div class="chips" id="newDays"></div>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" data-t="settings.quiet_label"></label>
+      <div class="quiet">
+        <span data-t="settings.quiet_from"></span><input class="homey-form-input" id="offFrom" type="time" />
+        <span data-t="settings.quiet_to"></span><input class="homey-form-input" id="offTo" type="time" />
+      </div>
+      <p class="hint" data-t="settings.quiet_hint"></p>
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="presence" data-t="settings.presence"></label>
+      <select class="homey-form-select" id="presence"></select>
+      <p class="hint" data-t="settings.presence_hint"></p>
+    </div>
+    <button class="homey-button-primary-full" id="add" data-t="settings.add"></button>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-t="settings.last_title"></legend>
+    <p class="last" id="last"></p>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-t="settings.setup_title"></legend>
+    <ol>
+      <li data-t="settings.step1"></li>
+      <li data-t="settings.step2"></li>
+      <li data-t="settings.step3"></li>
+    </ol>
+    <p class="warn" data-t="settings.warning"></p>
+  </fieldset>
+
+  <details>
+    <summary data-t="settings.advanced_title"></summary>
+    <p data-t="settings.advanced_text"></p>
+    <textarea class="url" id="url" rows="3" readonly></textarea>
+    <div class="row">
+      <button class="homey-button-secondary" id="copy" data-t="settings.copy"></button>
+      <button class="homey-button-secondary" id="regen" data-t="settings.regenerate"></button>
+    </div>
+  </details>
+
+<script>
+  // Homey's in-app browser blocks the async clipboard API and text selection in
+  // ordinary elements. A selected read-only textarea + execCommand('copy') works
+  // there; if even that fails the text stays selected for a manual copy.
+  function copyField(el, onDone) {
+    el.focus();
+    el.select();
+    try { el.setSelectionRange(0, el.value.length); } catch (e) { /* not supported */ }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) return onDone(true);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.value).then(function () { onDone(true); }, function () { onDone(false); });
+    } else {
+      onDone(false);
+    }
+  }
+
+  // Monday first, as on a Norwegian calendar (values are JS getDay(): 0 = Sunday)
+  var WEEK = [1, 2, 3, 4, 5, 6, 0];
+
+  function onHomeyReady(Homey) {
+    var t = function (k) { return Homey.__(k); };
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+
+    var options = { locks: [], relays: [], users: [], switches: [] };
+
+    function copied(ok) { Homey.alert(t(ok ? 'settings.copied' : 'settings.copy_manual')); }
+    function fail(err) { Homey.alert((err && err.message) || String(err), 'error'); }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function dayChips(box, selected, onChange) {
+      box.innerHTML = '';
+      WEEK.forEach(function (d) {
+        var b = el('button', 'chip' + (selected.indexOf(d) >= 0 ? ' on' : ''), t('days.' + d));
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          var i = selected.indexOf(d);
+          if (i >= 0) selected.splice(i, 1); else selected.push(d);
+          b.className = 'chip' + (selected.indexOf(d) >= 0 ? ' on' : '');
+          if (onChange) onChange(selected.slice());
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function daysText(days) {
+      if (days.length === 7) return t('settings.all_days');
+      return WEEK.filter(function (d) { return days.indexOf(d) >= 0; }).map(function (d) { return t('days.' + d); }).join(', ');
+    }
+
+    // Presence dropdown: "none" | "user:<id>" | "device:<id>"
+    function fillPresence(select, value) {
+      select.innerHTML = '';
+      var none = el('option', null, t('settings.presence_none'));
+      none.value = 'none';
+      select.appendChild(none);
+      [['user', options.users, 'settings.presence_user'], ['device', options.switches, 'settings.presence_device']].forEach(function (g) {
+        if (!g[1].length) return;
+        var og = document.createElement('optgroup');
+        og.label = t(g[2]);
+        g[1].forEach(function (x) {
+          var o = el('option', null, x.name);
+          o.value = g[0] + ':' + x.id;
+          og.appendChild(o);
+        });
+        select.appendChild(og);
+      });
+      select.value = value || 'none';
+    }
+    function presenceValue(p) { return p && p.type !== 'none' ? p.type + ':' + p.id : 'none'; }
+    function presenceFrom(v) {
+      if (!v || v === 'none') return { type: 'none' };
+      var i = v.indexOf(':');
+      return { type: v.slice(0, i), id: v.slice(i + 1) };
+    }
+    function presenceName(p) {
+      if (!p || p.type === 'none') return '';
+      var list = p.type === 'user' ? options.users : options.switches;
+      var hit = list.filter(function (x) { return x.id === p.id; })[0];
+      return hit ? hit.name : '?';
+    }
+
+    // "ignored (quiet hours 23:00-07:00)" -> "ignorert (regelen har pause 23:00-07:00)"
+    function outcomeText(o) {
+      var m = String(o || '').match(/^(\w+)(?::\s*|\s*\()?(.*?)\)?$/);
+      if (!m) return o || '';
+      var word = t('settings.outcome.' + m[1]);
+      if (!word || word.indexOf('settings.') === 0) return o;
+      var detail = m[2] ? t('settings.outcome.' + m[2]) : '';
+      if (!detail || detail.indexOf('settings.') === 0) detail = m[2];
+      if (m[2].indexOf('quiet hours ') === 0) detail = t('settings.outcome.quiet hours') + ' ' + m[2].slice(12);
+      return detail ? word + ' (' + detail + ')' : word;
+    }
+
+    function renderLast(e) {
+      document.getElementById('last').textContent = e
+        ? new Date(e.at).toLocaleString() + ' — ' + (e.person || '-') + ' (' + t('method.' + e.type) + ') — ' + outcomeText(e.outcome)
+        : t('settings.none');
+    }
+
+    function renderDoors() {
+      var box = document.getElementById('doors');
+      box.innerHTML = '';
+      [['settings.locks_group', options.locks], ['settings.relays_group', options.relays]].forEach(function (g) {
+        if (!g[1].length) return;
+        box.appendChild(el('div', 'group', t(g[0])));
+        g[1].forEach(function (d) {
+          var label = el('label');
+          var cb = el('input');
+          cb.type = 'checkbox';
+          cb.value = d.id;
+          label.appendChild(cb);
+          label.appendChild(el('span', null, d.name));
+          box.appendChild(label);
+        });
+      });
+    }
+
+    function update(id, patch) {
+      Homey.api('PUT', '/rules/' + id, patch, function (err, d) { if (err) { fail(err); load(); return; } render(d); });
+    }
+
+    function render(data) {
+      var box = document.getElementById('rules');
+      box.innerHTML = '';
+      if (!data.rules.length) box.appendChild(el('p', 'empty', t('settings.no_rules')));
+      data.rules.forEach(function (r) {
+        var card = el('div', 'rule' + (r.enabled ? '' : ' off'));
+        var head = el('div', 'rule-head');
+        var titles = el('div');
+        titles.appendChild(el('div', 'rule-title', r.person + ' – ' + t('method.' + r.method)));
+        titles.appendChild(el('div', 'rule-sub', t('settings.unlocks') + ' ' + r.targetNames.join(', ')));
+        titles.appendChild(el('div', 'rule-sub', daysText(r.days)
+          + (r.offFrom && r.offTo ? ' · ' + t('settings.quiet_short') + ' ' + r.offFrom + '–' + r.offTo : '')));
+        if (r.presence && r.presence.type !== 'none') {
+          titles.appendChild(el('div', 'rule-sub', t('settings.home_when') + ' ' + presenceName(r.presence)));
+        }
+        head.appendChild(titles);
+
+        var sw = el('label', 'switch');
+        var cb = el('input');
+        cb.type = 'checkbox';
+        cb.checked = r.enabled;
+        cb.addEventListener('change', function () { update(r.id, { enabled: cb.checked }); });
+        sw.appendChild(cb);
+        sw.appendChild(el('span', null, t('settings.active')));
+        head.appendChild(sw);
+        card.appendChild(head);
+
+        // Weekdays, quiet hours and presence can be changed in place
+        var chips = el('div', 'chips');
+        dayChips(chips, r.days.slice(), function (days) { if (days.length) update(r.id, { days: days }); });
+        card.appendChild(chips);
+
+        var quiet = el('div', 'quiet');
+        quiet.appendChild(el('span', null, t('settings.quiet_short')));
+        var qFrom = el('input', 'homey-form-input');
+        qFrom.type = 'time';
+        qFrom.value = r.offFrom || '';
+        var qTo = el('input', 'homey-form-input');
+        qTo.type = 'time';
+        qTo.value = r.offTo || '';
+        var saveQuiet = function () {
+          // Wait until both are filled in or both are cleared
+          if (!!qFrom.value !== !!qTo.value) return;
+          update(r.id, { offFrom: qFrom.value, offTo: qTo.value });
+        };
+        qFrom.addEventListener('change', saveQuiet);
+        qTo.addEventListener('change', saveQuiet);
+        quiet.appendChild(qFrom);
+        quiet.appendChild(el('span', null, '–'));
+        quiet.appendChild(qTo);
+        card.appendChild(quiet);
+
+        var pres = el('select', 'homey-form-select small');
+        fillPresence(pres, presenceValue(r.presence));
+        pres.addEventListener('change', function () { update(r.id, { presence: presenceFrom(pres.value) }); });
+        card.appendChild(pres);
+
+        var url = el('textarea', 'url');
+        url.rows = 3;
+        url.readOnly = true;
+        url.value = r.url;
+        card.appendChild(url);
+
+        var row = el('div', 'row');
+        var copy = el('button', 'homey-button-primary', t('settings.copy'));
+        copy.addEventListener('click', function () { copyField(url, copied); });
+        var del = el('button', 'homey-button-danger', t('settings.delete'));
+        del.addEventListener('click', function () {
+          Homey.confirm(t('settings.delete_confirm'), 'warning', function (err, ok) {
+            if (!ok) return;
+            Homey.api('DELETE', '/rules/' + r.id, null, function (e, d) { if (e) return fail(e); render(d); });
+          });
+        });
+        row.appendChild(copy);
+        row.appendChild(del);
+        card.appendChild(row);
+        box.appendChild(card);
+      });
+      renderLast(data.lastEvent);
+    }
+
+    var newDays = [0, 1, 2, 3, 4, 5, 6];
+    dayChips(document.getElementById('newDays'), newDays);
+
+    function load() {
+      Homey.api('GET', '/options', null, function (err, o) {
+        if (err) return fail(err);
+        options = o;
+        renderDoors();
+        fillPresence(document.getElementById('presence'), 'none');
+        Homey.api('GET', '/rules', null, function (e, d) { if (e) return fail(e); render(d); });
+      });
+      Homey.api('GET', '/webhook-info', null, function (err, info) { if (!err) document.getElementById('url').value = info.url; });
+    }
+
+    document.getElementById('add').addEventListener('click', function () {
+      var targets = Array.prototype.map.call(document.querySelectorAll('#doors input:checked'), function (c) { return c.value; });
+      Homey.api('POST', '/rules', {
+        person: document.getElementById('person').value,
+        method: document.getElementById('method').value,
+        targets: targets,
+        days: newDays.slice(),
+        offFrom: document.getElementById('offFrom').value,
+        offTo: document.getElementById('offTo').value,
+        presence: presenceFrom(document.getElementById('presence').value),
+      }, function (err, d) {
+        if (err) return fail(err);
+        document.getElementById('person').value = '';
+        render(d);
+      });
+    });
+
+    document.getElementById('copy').addEventListener('click', function () { copyField(document.getElementById('url'), copied); });
+    document.getElementById('regen').addEventListener('click', function () {
+      Homey.confirm(t('settings.regenerate_confirm'), 'warning', function (err, ok) {
+        if (!ok) return;
+        Homey.api('POST', '/webhook-token', null, function (e, info) { if (e) return fail(e); document.getElementById('url').value = info.url; });
+      });
+    });
+
+    load();
+    Homey.ready();
+  }
+</script>
+</body>
+</html>

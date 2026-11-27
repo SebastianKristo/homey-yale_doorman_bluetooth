@@ -1,0 +1,208 @@
+{
+  "id": "no.kristo.unifiaccess",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "UniFi Door Access",
+    "no": "UniFi dørtilgang"
+  },
+  "description": {
+    "en": "Unlock any door in Homey with UniFi face recognition and fingerprint.",
+    "no": "Lås opp hvilken som helst dør i Homey med ansiktsgjenkjenning og fingeravtrykk fra UniFi."
+  },
+  "category": [
+    "security"
+  ],
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#1E3A5F",
+  "author": {
+    "name": "Sebastian Kristo",
+    "email": "sebastian@kristo.no"
+  },
+  "source": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/tree/main/unifi-door-access",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "unifiPost": {
+      "method": "POST",
+      "path": "/unifi/:key",
+      "public": true
+    },
+    "unifiGet": {
+      "method": "GET",
+      "path": "/unifi/:key",
+      "public": true
+    },
+    "options": {
+      "method": "GET",
+      "path": "/options"
+    },
+    "webhookInfo": {
+      "method": "GET",
+      "path": "/webhook-info"
+    },
+    "regenerateToken": {
+      "method": "POST",
+      "path": "/webhook-token"
+    },
+    "listRules": {
+      "method": "GET",
+      "path": "/rules"
+    },
+    "createRule": {
+      "method": "POST",
+      "path": "/rules"
+    },
+    "updateRule": {
+      "method": "PUT",
+      "path": "/rules/:id"
+    },
+    "deleteRule": {
+      "method": "DELETE",
+      "path": "/rules/:id"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "unifi_event",
+        "title": {
+          "en": "UniFi event received",
+          "no": "UniFi-hendelse mottatt"
+        },
+        "hint": {
+          "en": "Every webhook from UniFi, also those a rule didn't unlock for (see Outcome).",
+          "no": "Hver webhook fra UniFi, også de en regel ikke låste opp for (se Utfall)."
+        },
+        "tokens": [
+          {
+            "name": "person",
+            "type": "string",
+            "title": {
+              "en": "Person",
+              "no": "Person"
+            },
+            "example": {
+              "en": "Sebastian",
+              "no": "Sebastian"
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "no": "Type"
+            },
+            "example": {
+              "en": "face",
+              "no": "face"
+            }
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "title": {
+              "en": "Result",
+              "no": "Resultat"
+            },
+            "example": {
+              "en": "ACCESS",
+              "no": "ACCESS"
+            }
+          },
+          {
+            "name": "alarm",
+            "type": "string",
+            "title": {
+              "en": "Alarm name",
+              "no": "Alarmnavn"
+            },
+            "example": {
+              "en": "Inngang ansikt",
+              "no": "Inngang ansikt"
+            }
+          },
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "no": "Enhet"
+            },
+            "example": {
+              "en": "G4 Doorbell",
+              "no": "G4 Doorbell"
+            }
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "title": {
+              "en": "Outcome",
+              "no": "Utfall"
+            },
+            "example": {
+              "en": "unlocking",
+              "no": "unlocking"
+            }
+          }
+        ]
+      },
+      {
+        "id": "door_unlocked",
+        "title": {
+          "en": "Door unlocked by a rule",
+          "no": "Dør låst opp av regel"
+        },
+        "tokens": [
+          {
+            "name": "person",
+            "type": "string",
+            "title": {
+              "en": "Person",
+              "no": "Person"
+            },
+            "example": {
+              "en": "Sebastian",
+              "no": "Sebastian"
+            }
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "title": {
+              "en": "Method",
+              "no": "Metode"
+            },
+            "example": {
+              "en": "Ansikt",
+              "no": "Ansikt"
+            }
+          },
+          {
+            "name": "doors",
+            "type": "string",
+            "title": {
+              "en": "Doors",
+              "no": "Dører"
+            },
+            "example": {
+              "en": "Inngangsdør",
+              "no": "Inngangsdør"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
