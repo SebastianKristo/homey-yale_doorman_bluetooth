@@ -7,3 +7,7 @@ For å legge til låsen trenger du låsens offline-nøkkel og slot. Har du Home 
 Står Homey langt fra døren, kan appen gå via en ESPHome Bluetooth-proxy (f.eks. Everything Presence One). Valget «Alltid tilkoblet» gir raskest lås/lås opp, og Flow-kortet «Lokal styring feilet» lar Yale Home-appen (Wi-Fi-bro) ta over som reserve.
 
 Control Yale Doorman L3 and other Yale/August locks directly over Bluetooth from Homey, without cloud or bridge. Lock, unlock, lock state, battery level and low battery alarm. Requires the lock's offline key and slot; see the GitHub page for how to obtain them.
+
+Dette er en uoffisiell app. Den er ikke laget, støttet eller godkjent av Yale, August eller ASSA ABLOY.
+
+This is an unofficial app. It is not made, supported or endorsed by Yale, August or ASSA ABLOY.

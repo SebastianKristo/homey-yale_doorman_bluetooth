@@ -5,3 +5,7 @@ Lag regler per person og metode i appens innstillinger. Hver regel får sin egen
 Appen låser ikke opp hvis UniFi oppgir en annen person enn regelen, ved avviste forsøk, utenfor valgte dager og tider, eller når personen er borte.
 
 Unlock any door in Homey with face recognition from UniFi Protect and fingerprint or NFC from UniFi Access. Works with Ajax, Yale and other locks in Homey, no Flow needed. Rules per person and method with their own webhook URL, chosen doors, weekdays, quiet hours and presence.
+
+Dette er en uoffisiell app. Den er ikke laget, støttet eller godkjent av Ubiquiti.
+
+This is an unofficial app. It is not made, supported or endorsed by Ubiquiti.

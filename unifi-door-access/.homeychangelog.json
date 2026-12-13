@@ -10,5 +10,9 @@
   "1.1.1": {
     "en": "New app image and device images that follow the Homey guidelines.",
     "no": "Nytt appbilde og nye enhetsbilder etter Homeys krav."
+  },
+  "1.1.2": {
+    "en": "Clearer that the app is unofficial, and a support link.",
+    "no": "Tydeligere at appen er uoffisiell, og lenke til støtte."
   }
 }

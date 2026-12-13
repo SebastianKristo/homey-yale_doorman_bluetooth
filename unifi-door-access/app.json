@@ -1,6 +1,6 @@
 {
   "id": "no.kristo.unifiaccess",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "platforms": [
@@ -11,8 +11,8 @@
     "no": "UniFi dørtilgang"
   },
   "description": {
-    "en": "Unlock any door in Homey with UniFi face recognition and fingerprint.",
-    "no": "Lås opp hvilken som helst dør i Homey med ansiktsgjenkjenning og fingeravtrykk fra UniFi."
+    "en": "Unlock any door with UniFi face recognition and fingerprint. Unofficial app.",
+    "no": "Lås opp hvilken som helst dør med ansiktsgjenkjenning og fingeravtrykk fra UniFi. Uoffisiell app."
   },
   "category": [
     "security"
@@ -24,6 +24,10 @@
   "author": {
     "name": "Sebastian Kristo",
     "email": "sebastian@kristo.no"
+  },
+  "support": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/issues",
+  "bugs": {
+    "url": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/issues"
   },
   "source": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/tree/main/unifi-door-access",
   "images": {

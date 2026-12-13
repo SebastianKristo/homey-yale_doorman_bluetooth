@@ -1,6 +1,6 @@
 {
   "id": "no.kristo.yaleble",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -11,8 +11,8 @@
     "no": "Yale lokal Bluetooth"
   },
   "description": {
-    "en": "Control Yale Doorman L3 and other Yale/August locks directly over Bluetooth, without the cloud.",
-    "no": "Styr Yale Doorman L3 og andre Yale/August-låser direkte over Bluetooth, uten sky."
+    "en": "Control Yale Doorman L3 and other Yale/August locks directly over Bluetooth, without the cloud. Unofficial app.",
+    "no": "Styr Yale Doorman L3 og andre Yale/August-låser direkte over Bluetooth, uten sky. Uoffisiell app."
   },
   "category": [
     "security"
@@ -639,6 +639,7 @@
       }
     }
   ],
+  "support": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/issues",
   "source": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth",
   "bugs": {
     "url": "https://github.com/SebastianKristo/homey-yale_doorman_bluetooth/issues"
