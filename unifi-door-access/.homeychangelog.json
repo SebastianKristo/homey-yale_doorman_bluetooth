@@ -6,5 +6,9 @@
   "1.1.0": {
     "en": "New device \"Access log\": shows who unlocked, how, which door and when, also in Home Assistant via Homey integrations.",
     "no": "Ny enhet «Tilgangslogg»: viser hvem som låste opp, hvordan, hvilken dør og når, også i Home Assistant via Homey-integrasjoner."
+  },
+  "1.1.1": {
+    "en": "New app image and device images that follow the Homey guidelines.",
+    "no": "Nytt appbilde og nye enhetsbilder etter Homeys krav."
   }
 }
