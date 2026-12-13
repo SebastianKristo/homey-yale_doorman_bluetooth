@@ -178,5 +178,9 @@
   "3.3.1": {
     "en": "New device images that follow the Homey guidelines: the device drawn on a white background.",
     "no": "Nye enhetsbilder etter Homeys krav: enheten tegnet på hvit bakgrunn."
+  },
+  "3.3.2": {
+    "en": "Clearer that the app is unofficial, and a support link.",
+    "no": "Tydeligere at appen er uoffisiell, og lenke til støtte."
   }
 }
